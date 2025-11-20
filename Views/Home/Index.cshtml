@@ -1,0 +1,34 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+<div class="text-center" style="min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(135deg, #e3f2fd, #bbdefb); border-radius: 12px;">
+    <h1 class="display-4 text-primary fw-bold mb-3 animate__animated animate__fadeInDown">
+        💸 Expense Splitter
+    </h1>
+    <p class="lead text-secondary mb-4 animate__animated animate__fadeInUp">
+        Manage Shared Expenses Easily and Fairly
+    </p>
+
+    <div>
+        <a asp-controller="Expense" asp-action="Index" class="btn btn-primary btn-lg mx-2 px-4 py-2 rounded-4 shadow-sm">
+            ➕ Go to Expenses
+        </a>
+        <a asp-controller="Expense" asp-action="Balances" class="btn btn-success btn-lg mx-2 px-4 py-2 rounded-4 shadow-sm">
+            💳 View Balances
+        </a>
+    </div>
+</div>
+
+<footer class="text-center mt-auto py-3 border-top shadow-sm"
+        style="background: linear-gradient(135deg, #f8f9fa, #e9f2ff); font-weight: 500;">
+    <small class="text-secondary">
+        💡 A Project By
+        <span class="text-primary">👩‍💻 Divya Thakur </span> <span class="text-muted">(92301703209)</span>,
+        <span class="text-primary">👩‍💻 Tanishka Rathore </span><span class="text-muted">(92301703180)</span>,
+        <span class="text-primary">👩‍💻 Hima Chhatbar </span><span class="text-muted">(92301703231)</span>
+    </small>
+</footer>
+
+
+

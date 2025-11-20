@@ -1,0 +1,113 @@
+﻿@{
+    Layout = "_Layout";
+    var balances = ViewBag.Balances as Dictionary<string, decimal>;
+    var transactions = ViewBag.Transactions as List<string>;
+}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="card shadow-lg p-4" style="width: 100%; max-width: 650px; border-radius: 16px;">
+        <h2 class="text-center mb-4 text-success">💳 Balances</h2>
+
+        @if (balances == null || balances.Count == 0)
+        {
+            <p class="text-center text-muted">No balances available yet. Add some expenses first!</p>
+        }
+        else
+        {
+            <table class="table text-center align-middle custom-table">
+                <thead>
+                    <tr>
+                        <th>👤 Person</th>
+                        <th>💰 Balance (₹)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var b in balances)
+                    {
+                        var rowClass = b.Value < 0 ? "negative-row" : "positive-row";
+                        var sign = b.Value < 0 ? "" : "+";
+                        <tr class="@rowClass">
+                            <td>@b.Key</td>
+                            <td class="fw-semibold">
+                                @sign@b.Value.ToString("0.00")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        @if (transactions != null && transactions.Any())
+        {
+            <div class="mt-4 p-4 bg-light rounded-4 shadow-sm border border-2 border-primary-subtle animate__animated animate__fadeInUp">
+                <h4 class="text-center text-primary mb-3">💸 Settlement Summary</h4>
+                <div class="list-group">
+                    @foreach (var t in transactions)
+                    {
+                        <div class="list-group-item text-center bg-white border-0 fw-semibold rounded-3 shadow-sm mb-2">
+                            <span class="text-dark">@t</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+        <div class="text-center mt-4">
+            <a asp-controller="Expense" asp-action="Index" class="btn btn-outline-primary w-100 rounded-3 fw-semibold">
+                ⬅ Back to Add Expense
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ✅ Custom Table Styling */
+    .custom-table {
+        border: 3px solid #cfe2ff !important; /* Light blue border */
+        border-radius: 12px !important;
+        box-shadow: 0 0 12px rgba(207, 226, 255, 0.5) !important; /* Light blue shadow */
+        overflow: hidden;
+    }
+
+        /* ✅ Header with persistent dark gray background */
+        .custom-table thead tr {
+            background-color: #343a40 !important; /* dark gray */
+            color: #ffffff !important;
+            font-weight: 700 !important;
+        }
+
+        .custom-table th, .custom-table td {
+            border: 1px solid #cfe2ff !important; /* Light blue border */
+            vertical-align: middle !important;
+        }
+
+        /* ✅ Positive Balance Row */
+        .custom-table .positive-row td {
+            background-color: #e7f9ec !important;
+            color: #198754 !important;
+            font-weight: 600 !important;
+        }
+
+        /* ❌ Negative Balance Row */
+        .custom-table .negative-row td {
+            background-color: #fbeaea !important;
+            color: #dc3545 !important;
+            font-weight: 600 !important;
+        }
+
+        /* ✅ Hover effect only on body rows */
+        .custom-table tbody tr:hover td {
+            filter: brightness(0.96);
+            transition: all 0.3s ease;
+        }
+
+        /* * ⬇️ NEW RULE ADDED HERE ⬇️
+         * This rule targets the first <td> (the Person name) inside any
+         * row that is either positive or negative, and forces its
+         * text color to be dark, overriding the green/red.
+        */
+        .custom-table .positive-row td:first-child,
+        .custom-table .negative-row td:first-child {
+            color: #212529 !important; /* Bootstrap's standard dark text color */
+        }
+</style>
